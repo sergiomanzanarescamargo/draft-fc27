@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GameSpeed7 Ultimate</title>
+<style>
+:root{--bg:#0b0a12;--panel:#151321;--panel2:#1d1930;--line:#302744;--text:#f5f2ff;--muted:#a8a0bb;--purple:#8b5cf6;--cyan:#22d3ee;--green:#34d399}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#302052 0,transparent 42%),var(--bg);color:var(--text);font:15px Inter,system-ui,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:11px;padding:10px 14px;color:white;background:#29213c}button:hover{border-color:var(--purple);filter:brightness(1.12)}.primary{background:linear-gradient(110deg,#7c3aed,#5b21b6);border:0}.green{background:#145a48;border-color:#1d8064}.danger{background:#632b42}.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.side{background:#100e19;border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;margin:0 0 32px}.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#8b5cf6,#22d3ee);display:grid;place-items:center;font-weight:900;font-size:20px}.brand strong{letter-spacing:1px;font-size:18px}.brand small{display:block;color:#bba6ff;font-size:10px;letter-spacing:2px;margin-top:3px}.navlabel{color:#706984;font-size:10px;letter-spacing:2px;margin:20px 10px 8px}.nav button{width:100%;text-align:left;background:transparent;border:0;color:#b9b1c9;margin:3px 0;padding:11px 12px}.nav button.active,.nav button:hover{background:#29203d;color:white;border:1px solid #49346e}.main{padding:26px 30px;max-width:1500px;width:100%;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.eyebrow{color:#bba6ff;font-size:11px;letter-spacing:2px;font-weight:700}.top h1{font-size:25px;margin:5px 0}.status{border:1px solid var(--line);border-radius:99px;padding:8px 13px;color:var(--muted);font-size:12px}.status.live{color:#6ee7b7;border-color:#16634e;background:#10382d}.hero{padding:26px;border-radius:20px;background:linear-gradient(110deg,#24183d,#151b30);border:1px solid #453266;margin-bottom:20px;position:relative;overflow:hidden}.hero:after{content:"7";position:absolute;right:35px;top:-50px;font-size:230px;font-weight:1000;color:#ffffff08}.hero h2{font-size:29px;margin:7px 0}.hero p{color:#c1b8d3;margin:0;max-width:620px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}.card{background:linear-gradient(145deg,#1b1729,#14121e);border:1px solid var(--line);border-radius:16px;padding:18px}.metric{font-size:28px;font-weight:800;margin:8px 0 3px}.muted{color:var(--muted)}.small{font-size:12px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:26px 0 13px}.sectionhead h2{font-size:18px;margin:0}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.list{display:grid;gap:10px}.item{background:#191625;border:1px solid var(--line);border-radius:13px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:12px}.tag{font-size:11px;padding:5px 9px;border-radius:99px;background:#30234a;color:#cbb8ff}.tag.green{background:#123d32;color:#83eac1}.tag.orange{background:#49351e;color:#ffd18b}.form{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.form input,.form select{background:#0e0c16;color:white;border:1px solid var(--line);border-radius:10px;padding:11px;min-width:190px;flex:1}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line)}.table th{font-size:11px;color:#938aa7;letter-spacing:1px}.rank{color:#bba6ff;font-weight:900}.progress{height:7px;border-radius:10px;background:#302941;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan))}.hidden{display:none!important}.toast{position:fixed;bottom:22px;right:22px;background:#29213c;border:1px solid #6d50a0;padding:13px 18px;border-radius:12px;box-shadow:0 10px 35px #0008;z-index:5}.footer{color:#625b70;font-size:11px;text-align:center;padding:35px 0 10px}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.side{height:auto;position:relative;padding:14px}.brand{margin:0 0 10px}.nav{display:flex;overflow:auto;gap:4px}.navlabel{display:none}.nav button{white-space:nowrap;width:auto;margin:0}.main{padding:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.hero h2{font-size:23px}.main{padding:14px}.table{font-size:12px}.card{padding:14px}}
+
+/* Twitch login integration */
+.top-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+#twitch-auth{display:flex;align-items:center;gap:9px}
+.g7-twitch-login,.g7-twitch-logout{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:9px 13px;border:1px solid #7040bd;border-radius:10px;background:#9146ff;color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;transition:filter .2s,transform .2s}
+.g7-twitch-login:hover,.g7-twitch-logout:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.g7-twitch-user{display:flex;align-items:center;gap:9px;color:var(--text);font-size:13px}
+.g7-twitch-user img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #9146ff}
+.g7-twitch-logout{min-height:32px;padding:7px 10px;background:#29213c;border-color:var(--line);font-size:12px}
+.g7-twitch-logout:disabled{opacity:.6;cursor:wait;transform:none}
+#twitch-auth-status{font-size:11px;color:var(--muted);max-width:180px}
+@media(max-width:850px){.top{align-items:flex-start;gap:12px;flex-wrap:wrap}.top-actions{justify-content:flex-start}}
+@media(max-width:480px){.top-actions{width:100%;justify-content:space-between}.g7-twitch-login{font-size:12px;padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+ <div class="brand"><div class="logo">G7</div><div><strong>GAMESPEED7</strong><small>ULTIMATE · FC COMMUNITY</small></div></div>
+ <div class="navlabel">PLATAFORMA</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-page="Inicio">⌂　Inicio</button><button data-page="Drafts">⚡　Drafts</button><button data-page="Torneos">♜　Torneos</button><button data-page="Ranking">♛　Ranking</button><button data-page="Jugadores">♙　Jugadores</button><button data-page="Retos">✦　Retos y premios</button><button data-page="Estadísticas">▥　Estadísticas</button><button data-page="Bot Twitch">◉　Bot Twitch</button><button data-page="OBS">▣　Overlays OBS</button>
+ </nav>
+ <div class="navlabel">ADMINISTRACIÓN</div><div class="card small"><b>Temporada 1</b><p class="muted">EA SPORTS FC · Comunidad GameSpeed7</p><span class="tag orange">Modo demostración</span></div>
+</aside>
+<main class="main">
+ <div class="top">
+  <div><div class="eyebrow">CENTRO DE CONTROL · EA SPORTS FC</div><h1 id="pageTitle">Inicio</h1></div>
+  <div class="top-actions">
+    <div>
+      <div id="twitch-auth">
+        <a class="g7-twitch-login" href="/api/auth/twitch">◉ Iniciar sesión con Twitch</a>
+      </div>
+      <div id="twitch-auth-status" role="status" aria-live="polite"></div>
+    </div>
+    <div class="status" id="liveStatus">● CANAL OFFLINE</div>
+  </div>
+</div>
+ <section id="content"></section>
+ <div class="footer">GAMESPEED7 ULTIMATE · PROTOTIPO LOCAL · CONECTA TWITCH PARA ACTIVAR FUNCIONES EN DIRECTO</div>
+</main></div><div id="toast" class="toast hidden"></div>
+<script>
+const defaults={players:[{name:"GameSpeed7",xp:1250,level:5,mvp:2,wins:8},{name:"ViewerFC",xp:850,level:4,mvp:1,wins:5},{name:"ProClubs",xp:420,level:2,mvp:0,wins:2}],drafts:[{name:"Draft GameSpeed7 #01",teams:4,status:"Preparada"}],challenges:[{name:"Participa en una Draft",xp:100},{name:"Gana un partido",xp:150},{name:"Consigue un MVP",xp:250},{name:"Participa en 5 torneos",xp:500}],live:false};
+let data;try{data=JSON.parse(localStorage.getItem("gs7data"))||structuredClone(defaults)}catch(e){data=structuredClone(defaults)}
+let page="Inicio";
+function save(){localStorage.setItem("gs7data",JSON.stringify(data))}
+function toast(s){let t=document.getElementById("toast");t.textContent=s;t.classList.remove("hidden");setTimeout(()=>t.classList.add("hidden"),2600)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function xpTotal(){return data.players.reduce((n,p)=>n+p.xp,0)}
+function setPage(p){page=p;document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));document.getElementById("pageTitle").textContent=p;render()}
+document.getElementById("nav").addEventListener("click",e=>{let b=e.target.closest("button[data-page]");if(b)setPage(b.dataset.page)});
+function stats(){return `<div class="grid"><div class="card"><div class="muted small">JUGADORES</div><div class="metric">${data.players.length}</div><div class="small muted">En la comunidad</div></div><div class="card"><div class="muted small">XP ACUMULADA</div><div class="metric">${xpTotal().toLocaleString("es-ES")}</div><div class="small muted">Puntos de temporada</div></div><div class="card"><div class="muted small">DRAFTS</div><div class="metric">${data.drafts.length}</div><div class="small muted">Competiciones creadas</div></div><div class="card"><div class="muted small">MVP</div><div class="metric">${data.players.reduce((n,p)=>n+p.mvp,0)}</div><div class="small muted">Premios acumulados</div></div></div>`}
+function ranking(){return `<div class="card"><div class="sectionhead"><h2>Clasificación de temporada</h2><span class="tag">GENERAL · XP</span></div><table class="table"><thead><tr><th>POS.</th><th>JUGADOR</th><th>NIVEL</th><th>XP</th><th>MVP</th></tr></thead><tbody>${[...data.players].sort((a,b)=>b.xp-a.xp).map((p,i)=>`<tr><td class="rank">#${i+1}</td><td><b>${esc(p.name)}</b></td><td>${p.level}</td><td>${p.xp.toLocaleString("es-ES")}</td><td>${p.mvp}</td></tr>`).join("")}</tbody></table></div>`}
+function draftList(){return `<div class="card"><div class="sectionhead"><h2>Crear competición</h2><span class="tag">DRAFT ROOM</span></div><form class="form" id="draftForm"><input name="name" required placeholder="Nombre de la Draft"><select name="teams"><option>2</option><option>4</option><option>6</option><option>8</option></select><button class="primary">+ Crear Draft</button></form></div><div class="sectionhead"><h2>Competiciones</h2></div><div class="list">${data.drafts.map((d,i)=>`<div class="item"><div><b>${esc(d.name)}</b><div class="muted small">${d.teams} equipos · EA SPORTS FC</div></div><div class="row"><span class="tag green">${d.status}</span><button onclick="finishDraft(${i})">Finalizar</button></div></div>`).join("")}</div>`}
+function render(){
+ document.getElementById("liveStatus").textContent=data.live?"● CANAL EN DIRECTO":"● CANAL OFFLINE";document.getElementById("liveStatus").classList.toggle("live",data.live);
+ let c="";
+ if(page==="Inicio")c=`<div class="hero"><div class="eyebrow">TU COMUNIDAD · TU COMPETICIÓN</div><h2>Bienvenido a GameSpeed7</h2><p>El centro de operaciones de tus directos de EA SPORTS FC. Gestiona Drafts, torneos, jugadores, recompensas y la actividad de tu comunidad.</p><div class="form"><button class="primary" onclick="setPage('Drafts')">Abrir Draft Room</button><button onclick="setPage('Ranking')">Ver clasificación</button><button class="${data.live?'danger':'green'}" onclick="toggleLive()">${data.live?'Simular fin del directo':'Simular inicio del directo'}</button></div></div>${stats()}<div class="sectionhead"><h2>Top jugadores</h2><button onclick="setPage('Ranking')">Ver ranking →</button></div>${ranking()}`;
+ if(page==="Drafts"||page==="Torneos")c=`<div class="hero"><div class="eyebrow">FC COMPETITION ENGINE</div><h2>${page==="Drafts"?"Draft Live":"Centro de torneos"}</h2><p>Crea competiciones, organiza equipos y gestiona el estado de cada evento.</p></div>${draftList()}<div class="sectionhead"><h2>Flujo de competición</h2></div><div class="grid"><div class="card"><b>01 · Inscripción</b><p class="muted small">Registro de espectadores y jugadores.</p></div><div class="card"><b>02 · Draft</b><p class="muted small">Selección y composición de equipos.</p></div><div class="card"><b>03 · Match Room</b><p class="muted small">Marcadores, resultados y MVP.</p></div><div class="card"><b>04 · Cierre</b><p class="muted small">XP y clasificación de temporada.</p></div></div>`;
+ if(page==="Ranking")c=`<div class="hero"><div class="eyebrow">SEASON 01 · LEADERBOARD</div><h2>La clasificación de GameSpeed7</h2><p>Los mejores jugadores de la comunidad, ordenados por experiencia acumulada.</p></div>${ranking()}`;
+ if(page==="Jugadores")c=`<div class="sectionhead"><h2>Perfiles de jugadores</h2><span class="tag">PLAYER DATABASE</span></div><div class="card"><form class="form" id="playerForm"><input name="name" required placeholder="Usuario Twitch / jugador"><button class="primary">+ Añadir jugador</button></form></div><div class="list">${data.players.map((p,i)=>`<div class="item"><div><b>${esc(p.name)}</b><div class="muted small">Nivel ${p.level} · ${p.wins} victorias · ${p.mvp} MVP</div><div class="progress"><span style="width:${p.xp%400/4}%"></span></div></div><div><b>${p.xp} XP</b><div class="form"><button onclick="addXP(${i},100)">+100 XP</button></div></div></div>`).join("")}</div>`;
+ if(page==="Retos")c=`<div class="hero"><div class="eyebrow">QUESTS & REWARDS</div><h2>Retos y recompensas</h2><p>Premia la participación, las victorias y el rendimiento de tus espectadores.</p></div><div class="list">${data.challenges.map((r,i)=>`<div class="item"><div><b>${esc(r.name)}</b><div class="muted small">Recompensa por completar el objetivo</div></div><span class="tag">+${r.xp} XP</span></div>`).join("")}</div><div class="card" style="margin-top:14px"><b>Nuevo reto</b><form class="form" id="challengeForm"><input name="name" required placeholder="Nombre del reto"><input name="xp" type="number" min="1" placeholder="XP" required><button class="primary">Crear reto</button></form></div>`;
+ if(page==="Estadísticas")c=`<div class="hero"><div class="eyebrow">PERFORMANCE ENGINE</div><h2>Estadísticas y MVP</h2><p>Resumen de la actividad de jugadores y competiciones.</p></div>${stats()}${ranking()}<p class="muted small">Los datos de partidos reales se incorporarán al conectar el sistema de resultados.</p>`;
+ if(page==="Bot Twitch")c=`<div class="hero"><div class="eyebrow">TWITCH CHAT INTEGRATION</div><h2>Bot de Twitch</h2><p>Comandos previstos para que los espectadores consulten sus datos desde el chat.</p><span class="tag orange">Pendiente de OAuth y servidor</span></div><div class="grid">${["!xp","!nivel","!rank","!mvp","!draft","!torneo","!retos","!perfil"].map(x=>`<div class="card"><b style="color:#c4b5fd">${x}</b><p class="muted small">Comando de comunidad</p></div>`).join("")}</div><div class="card"><b>Conexión de cuenta</b><p class="muted small">Para activar el bot real habrá que autorizar una cuenta de Twitch y configurar EventSub / IRC de forma segura.</p><button class="primary" onclick="toast('La conexión OAuth se configura en el despliegue')">Configurar conexión Twitch</button></div>`;
+ if(page==="OBS")c=`<div class="hero"><div class="eyebrow">BROWSER SOURCES · OBS STUDIO</div><h2>Overlays y alertas</h2><p>Diseños para mostrar información de la comunidad en pantalla durante tus directos.</p></div><div class="grid">${["Overlay de directo","Alerta de seguidor","Alerta de suscripción","Animación EVO UP","Ranking en directo","Marcador de torneo"].map((x,i)=>`<div class="card"><div style="font-size:24px;color:#bba6ff">✦</div><b>${x}</b><p class="muted small">Diseño de fuente de navegador</p><button onclick="toast('La URL de OBS se habilitará al desplegar el backend')">Vista previa</button></div>`).join("")}</div>`;
+ document.getElementById("content").innerHTML=c;
+ let df=document.getElementById("draftForm");if(df)df.onsubmit=e=>{e.preventDefault();let f=new FormData(df);data.drafts.push({name:f.get("name"),teams:+f.get("teams"),status:"Preparada"});save();render();toast("Draft creada")};
+ let pf=document.getElementById("playerForm");if(pf)pf.onsubmit=e=>{e.preventDefault();let n=new FormData(pf).get("name").trim();if(data.players.some(p=>p.name.toLowerCase()===n.toLowerCase()))return toast("Ese jugador ya existe");data.players.push({name:n,xp:0,level:1,mvp:0,wins:0});save();render();toast("Jugador añadido")};
+ let cf=document.getElementById("challengeForm");if(cf)cf.onsubmit=e=>{e.preventDefault();let f=new FormData(cf);data.challenges.push({name:f.get("name"),xp:+f.get("xp")});save();render();toast("Reto creado")};
+}
+function addXP(i,n){data.players[i].xp+=n;data.players[i].level=Math.max(1,Math.floor(data.players[i].xp/250)+1);save();render();toast("XP añadida")}
+function finishDraft(i){data.drafts[i].status="Finalizada";save();render();toast("Estado actualizado")}
+function toggleLive(){data.live=!data.live;save();render();toast("Estado de demostración actualizado")}
+render();
+</script><script src="/twitch-login.js" defer></script></body></html>

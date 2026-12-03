@@ -1,0 +1,60 @@
+GAMESPEED7 ULTIMATE - INTEGRACION TWITCH
+=========================================
+
+ESTE ZIP YA INCLUYE TU INDEX.HTML ORIGINAL MODIFICADO
+-----------------------------------------------------
+He conservado las secciones y funciones existentes y he añadido el
+botón de Twitch en la cabecera. También se conserva tu vercel.json.
+
+SUBIR A GITHUB
+--------------
+1. Descomprime este ZIP.
+2. En el repositorio de GitHub conectado a Vercel, sustituye el
+   index.html por el index.html incluido aquí.
+3. Sustituye vercel.json por el incluido (mantiene cleanUrls y
+   trailingSlash de tu archivo original).
+4. Sube las carpetas api completas y el archivo twitch-login.js a la
+   raíz del repositorio, al mismo nivel que index.html.
+5. No borres otros archivos que ya tenga tu repositorio.
+
+CONFIGURAR TWITCH
+-----------------
+En https://dev.twitch.tv/console/apps registra una aplicación:
+
+Name: GameSpeed7 Ultimate
+OAuth Redirect URL:
+https://gamespeed7-ultimate.vercel.app/api/auth/callback
+Category: Website Integration
+Client Type: Confidential
+
+Guarda el Client ID y el Client Secret.
+
+VARIABLES EN VERCEL
+-------------------
+Proyecto > Settings > Environment Variables
+
+TWITCH_CLIENT_ID = Client ID de Twitch
+TWITCH_CLIENT_SECRET = Client Secret de Twitch
+TWITCH_REDIRECT_URI = https://gamespeed7-ultimate.vercel.app/api/auth/callback
+SESSION_SECRET = secreto aleatorio privado (puedes generar uno con
+                 openssl rand -hex 32)
+
+Configúralas para Production. No pongas el Client Secret en el HTML
+ni en JavaScript del navegador. Después de guardar, vuelve a desplegar.
+
+COMPROBAR
+---------
+Cuando el despliegue termine, visita:
+https://gamespeed7-ultimate.vercel.app/api/me
+
+Sin iniciar sesión debe responder:
+{"loggedIn":false,"user":null}
+
+Después pulsa "Iniciar sesión con Twitch", autoriza la aplicación y
+deberás volver a GameSpeed7 con el nombre y avatar de tu perfil.
+
+ALCANCE
+-------
+La integración inicia sesión y lee el perfil público de Twitch.
+No guarda el token OAuth ni activa todavía comandos del chat,
+EventSub, seguidores o suscriptores. Eso es una fase separada.
